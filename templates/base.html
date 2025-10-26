@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Emergency Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js" crossorigin="anonymous"></script>
+    <style>
+      /* Smooth fade-out for flash messages */
+      .flash {
+        opacity: 1;
+        transition: opacity 0.6s ease;
+      }
+      .flash.hide {
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="brand">Emergency Hub</div>
+      <nav class="nav-links">
+        <a href="{{ url_for('index') }}">Public Feed</a>
+        {% if current_user.is_authenticated %}
+          {% if current_user.role == 'Official' %}
+            <a href="{{ url_for('post') }}">Post Alert</a>
+          {% endif %}
+
+          <!-- Profile Dropdown Container -->
+          <div class="profile-dropdown">
+            <!-- Profile Circle Trigger -->
+            <span class="profile-circle">{{ current_user.username[0]|upper }}</span>
+
+            <!-- Dropdown Menu -->
+            <div class="dropdown-menu">
+              <div class="dropdown-name">{{ current_user.username }}</div>
+              <!-- Profile Settings Link -->
+              <a href="{{ url_for('profile') }}" class="dropdown-item">Profile Settings</a>
+              <!-- Logout Button -->
+              <a href="{{ url_for('logout') }}" class="dropdown-item">Logout</a>
+            </div>
+          </div>
+
+        {% else %}
+          <a href="{{ url_for('login') }}">Login</a>
+          <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-area">
+            {% for category, msg in messages %}
+              <div class="flash {{ category }}">{{ msg }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <small>© Emergency Hub • Real-time verified alerts</small>
+    </footer>
+
+    <script>
+      // Auto-hide flash messages after 4s with smooth fade
+      setTimeout(() => {
+        document.querySelectorAll('.flash').forEach(el => {
+          el.classList.add('hide');
+          setTimeout(() => el.remove(), 600); // remove after fade
+        });
+      }, 4000);
+    </script>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

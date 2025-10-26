@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Login</h2>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <label>Username</label>
+    {{ form.username(class_="input") }}
+    <label>Password</label>
+    {{ form.password(class_="input") }}
+    <button class="btn" type="submit">Login</button>
+  </form>
+</section>
+{% endblock %}

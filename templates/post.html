@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Post Alert</h2>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <label>Title</label>
+    {{ form.title(class_="input") }}
+    <label>Message</label>
+    {{ form.body(class_="textarea") }}
+    <label>Priority</label>
+    {{ form.priority(class_="select") }}
+    <button class="btn" type="submit">Broadcast Alert</button>
+  </form>
+</section>
+
+<hr style="margin: 25px 0; border-color: rgba(150,150,150,0.2);" />
+
+{% if alerts %}
+<section class="panel">
+  <h2>Existing Alerts</h2>
+  <ul class="alert-list">
+    {% for alert in alerts %}
+    <li>
+      <strong>{{ alert.title }}</strong> 
+      <span>({{ alert.priority }}) - {{ alert.timestamp.strftime('%d %b %Y %H:%M:%S') }}</span>
+      <p>{{ alert.body }}</p>
+      {% if current_user.role == 'Official' %}
+      <form method="POST" action="{{ url_for('delete_alert', alert_id=alert.id) }}" onsubmit="return confirm('Are you sure you want to delete this alert?');" style="display:inline;">
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<style>
+.panel {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.input, .textarea, .select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.btn {
+  background-color: #2870ff;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background-color: #1e5ed1;
+}
+
+.btn-danger {
+  background-color: #e63946;
+  color: white;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-danger:hover {
+  background-color: #c5303f;
+}
+
+.alert-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.alert-list li {
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(150,150,150,0.2);
+  border-radius: 8px;
+  background-color: #fff;
+}
+</style>
+{% endblock %}

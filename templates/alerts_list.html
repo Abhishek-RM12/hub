@@ -1,0 +1,14 @@
+<div class="alerts-list">
+  {% for a in alerts %}
+    <div class="alert-card {{ a.priority|lower }}">
+      <div class="meta">
+        <span class="pri">{{ a.priority }}</span>
+        <span class="time">{{ a.timestamp.strftime('%Y-%m-%d %H:%M:%S') }} UTC</span>
+      </div>
+      <h3>{{ a.title }}</h3>
+      <p>{{ a.body }}</p>
+    </div>
+  {% else %}
+    <p>No alerts yet.</p>
+  {% endfor %}
+</div>

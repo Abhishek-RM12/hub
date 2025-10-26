@@ -1,0 +1,274 @@
+/* Subtle Slate Medium Theme – professional, medium-toned aesthetic */
+:root {
+    --bg: #f9f9f9; /* Subtle Slate Blue-Gray (Very Light) */
+    --glass: rgba(255, 255, 255, 0.75); /* Slightly less transparent glass on medium BG */
+    --glass-2: rgba(255, 255, 255, 0.55);
+    --accent: rgba(40, 140, 255, 0.95); /* Keep Accent Blue */
+    --muted: rgba(40, 40, 40, 0.8);
+    --success: #1b9b6a;
+    --danger: #e63946;
+    --advisory: #f4a261;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: #222;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Navigation bar */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.65);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 8px rgba(180, 200, 220, 0.4);
+}
+
+.brand {
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--accent);
+    text-shadow: 0 0 8px rgba(40, 140, 255, 0.3);
+}
+
+.nav a {
+    color: var(--muted);
+    margin-left: 14px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav a:hover {
+    color: var(--accent);
+}
+
+/* Containers */
+.container {
+    max-width: 980px;
+    margin: 28px auto;
+    padding: 18px;
+}
+
+.panel {
+    background: var(--glass);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(120, 160, 200, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(16px);
+}
+
+h2 {
+    margin-top: 0;
+    color: #003366;
+}
+
+.input, .textarea, .select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    background: var(--glass-2);
+    border: 1px solid rgba(150, 170, 190, 0.5);
+    color: #222;
+    border-radius: 8px;
+}
+
+.textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.btn {
+    background: linear-gradient(90deg, rgba(40, 140, 255, 0.2), rgba(40, 140, 255, 0.12));
+    border: 1px solid rgba(40, 140, 255, 0.3);
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #003366;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background: linear-gradient(90deg, rgba(40, 140, 255, 0.3), rgba(40, 140, 255, 0.2));
+}
+
+/* Alerts list */
+.alerts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.alert-card {
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(220, 230, 240, 0.9);
+    box-shadow: 0 4px 14px rgba(180, 200, 220, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+.alert-card .meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--muted);
+}
+
+.alert-card .pri {
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.alert-card.critical .pri {
+    background: rgba(230, 57, 70, 0.12);
+    color: var(--danger);
+    border: 1px solid rgba(230, 57, 70, 0.3);
+}
+
+.alert-card.advisory .pri {
+    background: rgba(244, 162, 97, 0.15);
+    color: var(--advisory);
+    border: 1px solid rgba(244, 162, 97, 0.3);
+}
+
+.alert-card.info .pri {
+    background: rgba(40, 140, 255, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(40, 140, 255, 0.3);
+}
+
+/* Flash messages */
+.flash-area {
+    margin-bottom: 12px;
+}
+
+.flash {
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.flash.success {
+    background: rgba(27, 155, 106, 0.1);
+    border: 1px solid rgba(27, 155, 106, 0.3);
+    color: #0a5136;
+}
+
+.flash.danger {
+    background: rgba(230, 57, 70, 0.08);
+    border: 1px solid rgba(230, 57, 70, 0.3);
+    color: #600;
+}
+
+.flash.info {
+    background: rgba(40, 140, 255, 0.1);
+    border: 1px solid rgba(40, 140, 255, 0.3);
+    color: #003366;
+}
+
+.flash {
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+
+.flash.hide {
+    opacity: 0;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 14px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Profile circle for logged-in users */
+.profile-circle {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    background: var(--accent);
+    border: 1px solid rgba(40, 140, 255, 0.8);
+    border-radius: 50%;
+    color: white;
+    font-weight: 600;
+    margin-right: 10px;
+    text-shadow: none;
+    cursor: pointer;
+}
+
+/* Profile dropdown container */
+.profile-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown menu hidden by default */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 38px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 10px 0;
+    min-width: 160px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    z-index: 1000;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    opacity: 0;
+    transform: translateY(-5px);
+    pointer-events: none;
+}
+
+/* Show menu when parent has .open class (click toggle) */
+.profile-dropdown.open .dropdown-menu {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Dropdown items */
+.dropdown-item {
+    display: block;
+    padding: 8px 16px;
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+    background: rgba(40,140,255,0.15);
+    color: var(--accent);
+}
+
+/* Username display in dropdown */
+.dropdown-name {
+    padding: 8px 16px;
+    font-weight: 600;
+    color: #222;
+    border-bottom: 1px solid rgba(150,150,150,0.2);
+    margin-bottom: 6px;
+}
