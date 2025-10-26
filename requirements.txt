@@ -6,3 +6,4 @@ Flask-Mail
 eventlet
 python-dotenv
 gunicorn
+Flask-WTF
